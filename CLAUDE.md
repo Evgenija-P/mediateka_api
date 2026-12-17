@@ -5,6 +5,7 @@ REST API for a personal media list: Express 5, Prisma 7 on SQLite, Zod 4. Code i
 ## Docs
 
 - `PRD.md`: read it before you change behavior, the public API or the data model, and when you need to know whether a behavior is intended.
+- `ROADMAP.md`: read it when you pick the next task or plan new work.
 
 ## Reuse before writing new
 
