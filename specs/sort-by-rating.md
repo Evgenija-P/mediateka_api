@@ -56,7 +56,3 @@ From the `ROADMAP.md` task: "sort the list by rating".
 - Filtering the list by type (a separate `ROADMAP.md` task).
 - Changing the default order of the list.
 - Changes to the data and to the rating rules.
-
-## Open questions
-
-None. The owner has decided all the questions raised so far.
