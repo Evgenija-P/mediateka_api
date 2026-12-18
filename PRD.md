@@ -6,13 +6,11 @@ A REST API that keeps a personal list of books, movies, series and games. Each u
 
 It is meant for real users (confirmed by the owner). `README.md` calls it a learning project with fictional data; for product decisions, treat it as having real users, so keep stored data and the public API compatible.
 
-No new features are planned at the moment.
-
 ## Main features
 
 - Register, log in, log out, read the current user.
 - Add, view, edit and delete items. An item has a title, a type, a status, a rating and a completion date.
-- List items: newest first, filtered by status, split into pages.
+- List items: newest first by default, filtered by status, split into pages. The list can be ordered by rating, from the highest or from the lowest.
 
 ## Business rules
 
@@ -51,6 +49,7 @@ No new features are planned at the moment.
 
 - From code: a request body with an unknown field is rejected. An edit needs at least one field.
 - From code: a list page has 20 items by default and 100 at most.
+- Confirmed: with `sort=rating`, the list is ordered by rating, from the highest by default or with `order=desc`, from the lowest with `order=asc`. Items without a rating come last in both directions, and items with the same rating come newest first. An unknown `sort` or `order` value is answered with 400. An `order` without `sort` is ignored.
 
 ## Open questions
 
