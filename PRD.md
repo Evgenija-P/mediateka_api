@@ -37,6 +37,7 @@ No new features are planned at the moment.
 
 - Confirmed: registration is open to anyone. The owner accepts that there is no limit on attempts and that registration reveals whether an email is taken.
 - From code: the email is unique and stored in lowercase. The password has at least 8 characters.
+- Confirmed: a new password has at most 72 bytes, because bcrypt reads no more. Login does not check the maximum, so an older account with a longer password can still sign in.
 - From code: registration also logs the user in.
 - From code: a failed login gives the same answer for an unknown email and a wrong password.
 - Confirmed: a session lasts 7 days and activity does not extend it. A new login does not end earlier sessions.
@@ -63,7 +64,7 @@ Not asked yet:
 - How should a second reading or viewing be recorded?
 - Should the type of an item be editable after creation? It is now.
 - Are author, year, notes, tags or cover images expected?
-- Is there a password policy beyond the minimum length?
+- Is there a password policy beyond the length limits?
 - Are password reset, account deletion or "log out everywhere" needed?
 - Should an unknown query parameter be rejected? It is ignored now.
 - Where will the service run, and what are the needs for backups?

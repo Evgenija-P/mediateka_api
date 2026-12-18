@@ -45,6 +45,27 @@ describe("POST /auth/register", () => {
     expect(res.status).toBe(400);
     expect(res.body).toHaveProperty("errors.password");
   });
+
+  // bcrypt reads only the first 72 bytes of a password.
+  it("accepts a password of 72 bytes", async () => {
+    const res = await request(app)
+      .post("/auth/register")
+      .send({ email: "user@example.com", password: "a".repeat(72) });
+
+    expect(res.status).toBe(201);
+  });
+
+  it.each([
+    ["73 ASCII characters", "a".repeat(73)],
+    ["37 Cyrillic letters (74 bytes)", "я".repeat(37)],
+  ])("rejects a password of %s", async (_name, password) => {
+    const res = await request(app)
+      .post("/auth/register")
+      .send({ email: "user@example.com", password });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty("errors.password");
+  });
 });
 
 describe("POST /auth/login", () => {
