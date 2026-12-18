@@ -57,7 +57,3 @@ From the `ROADMAP.md` task: the description lives in `docs/openapi.yaml`, and a 
 - API versions.
 - An automated check of fields, limits and responses.
 - Adding the documentation to the features in `PRD.md`.
-
-## Open questions
-
-None. The owner has decided all the questions raised so far.

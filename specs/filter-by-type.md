@@ -55,7 +55,3 @@ From the `ROADMAP.md` task: "filter the list by type".
 - Changes to the data and to the rating rules.
 - A separate endpoint with the list of types or counts per type.
 - Rejecting unknown query parameters in general (an open question in `PRD.md`).
-
-## Open questions
-
-None. The owner has decided all the questions raised so far.
