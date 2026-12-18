@@ -55,6 +55,11 @@ info:
     - An unknown query parameter is ignored.
     - The list of items is newest first. It can be filtered by status and is split
       into pages: 20 items by default, 100 at most.
+    - With `sort=rating` the list is ordered by rating: from the highest by
+      default or with `order=desc`, from the lowest with `order=asc`. Items
+      without a rating come last in both directions. Items with the same rating
+      come newest first. An unknown `sort` or `order` value is answered with 400.
+      An `order` without `sort` is ignored.
 
 servers:
   - url: /
@@ -205,8 +210,8 @@ paths:
       operationId: listMedia
       summary: List items
       description: >-
-        Returns one page of your items, newest first. A page after the last one
-        is empty.
+        Returns one page of your items, newest first unless `sort=rating` is
+        sent. A page after the last one is empty.
       security:
         - sessionCookie: []
       parameters:
@@ -215,6 +220,25 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: >-
+            Order the list by rating. Without it, the list is newest first. Items
+            without a rating come last, and items with the same rating come
+            newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: >-
+            The direction of the rating order: `desc` starts with the highest
+            rating, `asc` with the lowest. The default is `desc`. It is ignored
+            without `sort`.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           schema:
@@ -255,11 +279,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too big: expected number to be <=100"
-                errors:
-                  perPage:
-                    - "Too big: expected number to be <=100"
+              examples:
+                perPageTooBig:
+                  summary: A page size above 100
+                  value:
+                    message: "perPage: Too big: expected number to be <=100"
+                    errors:
+                      perPage:
+                        - "Too big: expected number to be <=100"
+                unknownSort:
+                  summary: A `sort` value other than `rating`
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
+                unknownOrder:
+                  summary: An `order` value other than `asc` and `desc`
+                  value:
+                    message: 'order: Invalid option: expected one of "asc"|"desc"'
+                    errors:
+                      order:
+                        - 'Invalid option: expected one of "asc"|"desc"'
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
