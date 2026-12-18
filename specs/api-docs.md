@@ -26,6 +26,7 @@ From the `ROADMAP.md` task: the description lives in `docs/openapi.yaml`, and a 
 
 - Done when a reader can send a real request for every operation from the page.
 - Done when a reader who logs in on the page can then use every operation on their own list.
+- Done when the page names the demo user and its password, and the login example in the description is that user, so that a reader can log in as the demo user without editing the example.
 - Done when a short English text at the top of the page warns that the requests are real and that deletion is permanent.
 
 ### Keeping the description current
@@ -42,13 +43,14 @@ From the `ROADMAP.md` task: the description lives in `docs/openapi.yaml`, and a 
 | A visitor who is not logged in sends a request that needs a session          | The API answers 401, and the description shows this error.                    |
 | A reader asks for another user's item from the page                          | The item looks like a missing one (404).                                      |
 | A reader sends a change or a deletion from the page on the production server | It changes real data. Deletion is permanent.                                  |
+| A reader logs in as the demo user on a database that has no demo user        | The login answers 401, like any unknown email.                                |
 | A reader logs out on the page without a session                              | Logout succeeds.                                                              |
 | An endpoint is added or removed without updating the description             | The automated check fails.                                                    |
 | Only the fields, limits or responses of an endpoint change                   | The automated check passes. The author of the change updates the description. |
 
 ## Out of scope
 
-- Changes to the behavior of existing endpoints. A mistake found while describing them is reported to the owner and left unfixed.
+- Changes to the behavior of existing endpoints. A mistake found while describing them is reported to the owner and left unfixed. One exception: the owner decided during this work that registration rejects a password longer than 72 bytes, because bcrypt reads no more. Login is unchanged.
 - Sorting the list by rating and filtering it by type (separate `ROADMAP.md` tasks).
 - Custom look of the page: logo, colors.
 - Translations of the documentation.
