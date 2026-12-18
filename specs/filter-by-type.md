@@ -24,6 +24,7 @@ From the `ROADMAP.md` task: "filter the list by type".
 ### Wrong requests
 
 - Done when an unknown `type` value is answered with 400 and an explanation, like an unknown status.
+- Done when a repeated `type` (`type=book&type=movie`) is answered with 400 and an explanation.
 - Done when an empty `type` (`type=`) is answered with 400 and an explanation.
 - Done when a `type` value in another letter case, such as `Book`, is answered with 400 and an explanation.
 
@@ -34,17 +35,17 @@ From the `ROADMAP.md` task: "filter the list by type".
 
 ## Edge cases
 
-| Case                                              | Expected behavior                                                   |
-| ------------------------------------------------- | ------------------------------------------------------------------- |
-| `type` is not sent                                | The list is not filtered by type, as before.                        |
-| The user has no items of that type                | An empty list with zero totals.                                     |
-| `type` and `status` are both sent                 | Only items that match both appear.                                  |
-| `type` and `sort=rating` are both sent            | Filtered items in the requested rating order.                       |
-| The page is past the last one                     | An empty page, as without the filter.                               |
-| The type of an item is edited                     | The next request shows the item under its new type.                 |
-| An item is deleted                                | The next request no longer shows it.                                |
-| The `type` value is unknown, empty or in the wrong case | 400 with an explanation.                                      |
-| Another user has items of that type               | They never appear in the list.                                      |
+| Case                                                              | Expected behavior                                   |
+| ----------------------------------------------------------------- | --------------------------------------------------- |
+| `type` is not sent                                                | The list is not filtered by type, as before.        |
+| The user has no items of that type                                | An empty list with zero totals.                     |
+| `type` and `status` are both sent                                 | Only items that match both appear.                  |
+| `type` and `sort=rating` are both sent                            | Filtered items in the requested rating order.       |
+| The page is past the last one                                     | An empty page, as without the filter.               |
+| The type of an item is edited                                     | The next request shows the item under its new type. |
+| An item is deleted                                                | The next request no longer shows it.                |
+| The `type` value is unknown, empty, repeated or in the wrong case | 400 with an explanation.                            |
+| Another user has items of that type                               | They never appear in the list.                      |
 
 ## Out of scope
 
@@ -57,4 +58,4 @@ From the `ROADMAP.md` task: "filter the list by type".
 
 ## Open questions
 
-- What happens when `type` is sent more than once, for example `type=book&type=movie`? The owner decided that one value is accepted, but did not say whether a repeated parameter is answered with 400 or only one of the values is used.
+None. The owner has decided all the questions raised so far.
