@@ -53,8 +53,12 @@ info:
     - A request body with an unknown field is rejected. An edit needs at least one
       field.
     - An unknown query parameter is ignored.
-    - The list of items is newest first. It can be filtered by status and is split
-      into pages: 20 items by default, 100 at most.
+    - The list of items is newest first. It can be filtered by status and by type
+      and is split into pages: 20 items by default, 100 at most.
+    - With `type` the list has only items of that type. Only one value is
+      accepted. An unknown, empty or repeated `type` value, or a value in another
+      letter case, is answered with 400. `type` works together with `status`,
+      `sort`, `order` and the pages, and the totals count only matching items.
     - With `sort=rating` the list is ordered by rating: from the highest by
       default or with `order=desc`, from the lowest with `order=asc`. Items
       without a rating come last in both directions. Items with the same rating
@@ -220,6 +224,14 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: >-
+            Return only items of this type. One value only. It works together
+            with `status`, `sort`, `order` and the pages, and the totals count
+            only the matching items.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: >-
@@ -287,6 +299,16 @@ paths:
                     errors:
                       perPage:
                         - "Too big: expected number to be <=100"
+                unknownType:
+                  summary: >-
+                    A `type` value that is not an item type. An empty value, a
+                    value in another letter case such as `Book`, and a repeated
+                    `type` get the same answer.
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
                 unknownSort:
                   summary: A `sort` value other than `rating`
                   value:

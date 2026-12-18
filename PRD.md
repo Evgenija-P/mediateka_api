@@ -10,7 +10,7 @@ It is meant for real users (confirmed by the owner). `README.md` calls it a lear
 
 - Register, log in, log out, read the current user.
 - Add, view, edit and delete items. An item has a title, a type, a status, a rating and a completion date.
-- List items: newest first by default, filtered by status, split into pages. The list can be ordered by rating, from the highest or from the lowest.
+- List items: newest first by default, filtered by status and by type, split into pages. The list can be ordered by rating, from the highest or from the lowest.
 
 ## Business rules
 
@@ -50,6 +50,7 @@ It is meant for real users (confirmed by the owner). `README.md` calls it a lear
 - From code: a request body with an unknown field is rejected. An edit needs at least one field.
 - From code: a list page has 20 items by default and 100 at most.
 - Confirmed: with `sort=rating`, the list is ordered by rating, from the highest by default or with `order=desc`, from the lowest with `order=asc`. Items without a rating come last in both directions, and items with the same rating come newest first. An unknown `sort` or `order` value is answered with 400. An `order` without `sort` is ignored.
+- Confirmed: with `type`, the list has only items of that type. One value is accepted. An unknown, empty or repeated `type`, or a value in another letter case, is answered with 400. `type` works together with the status filter, the rating order and the pages, and the totals count only the matching items.
 
 ## Open questions
 
